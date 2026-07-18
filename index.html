@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulsoRed — Consola de Monitoreo de Paraderos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        PulsoRed
+      </a>
+      <nav class="nav">
+        <a href="#consola">Consola</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#cobertura">Cobertura</a>
+        <a href="#contacto" class="nav__cta">Solicitar acceso</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Monitoreo de red · Región Metropolitana</p>
+          <h1 class="hero__number" data-count="97.78">0.00<span class="hero__unit">%</span></h1>
+          <p class="hero__label">cumplimiento de SLA en la red de paraderos monitoreados</p>
+          <p class="hero__desc">
+            PulsoRed traduce cada llegada, retraso y silencio de la red de buses
+            en una señal legible: un pulso que no se detiene mientras la ciudad se mueve.
+          </p>
+          <div class="hero__actions">
+            <a href="#contacto" class="btn btn--primary">Solicitar acceso a la consola</a>
+            <a href="#consola" class="btn btn--ghost">Ver consola en vivo</a>
+          </div>
+        </div>
+
+        <div class="hero__pulse" aria-hidden="true">
+          <svg class="pulse-line" viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg">
+            <path class="pulse-line__path" d="M0,120 L60,120 L85,40 L110,140 L140,80 L170,120 L520,120"
+                  fill="none" stroke="url(#gradLine)" stroke-width="3"/>
+            <defs>
+              <linearGradient id="gradLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2FD9B9"/>
+                <stop offset="1" stop-color="#4C8DFF"/>
+              </linearGradient>
+            </defs>
+            <g class="pulse-stops">
+              <circle cx="40"  cy="120" r="5"/>
+              <circle cx="150" cy="105" r="5"/>
+              <circle cx="260" cy="120" r="5"/>
+              <circle cx="370" cy="120" r="5"/>
+              <circle cx="480" cy="120" r="5"/>
+            </g>
+          </svg>
+          <p class="hero__pulse-caption">Paradero <span id="pulseStopName">Plaza Ñuñoa</span> · señal recibida hace <span id="pulseStopTime">3s</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONSOLA EN VIVO ===== -->
+    <section id="consola" class="section">
+      <div class="wrap">
+        <h2 class="section__title">Consola en vivo</h2>
+        <p class="section__sub">Estado agregado de la red al cierre del último ciclo de muestreo. Datos de demostración.</p>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-card--ok">
+            <p class="kpi-card__label">Cumplimiento SLA</p>
+            <p class="kpi-card__value" data-count="97.78" data-suffix="%">0%</p>
+            <p class="kpi-card__foot">verde · sobre umbral 95%</p>
+          </article>
+
+          <article class="kpi-card">
+            <p class="kpi-card__label">Paraderos monitoreados</p>
+            <p class="kpi-card__value" data-count="46" data-suffix="">0</p>
+            <p class="kpi-card__foot">RED Movilidad · Santiago</p>
+          </article>
+
+          <article class="kpi-card kpi-card--warn">
+            <p class="kpi-card__label">Alertas activas</p>
+            <p class="kpi-card__value" data-count="3" data-suffix="">0</p>
+            <p class="kpi-card__foot">tiempo de espera fuera de rango</p>
+          </article>
+
+          <article class="kpi-card">
+            <p class="kpi-card__label">Espera promedio</p>
+            <p class="kpi-card__value" data-count="6.4" data-suffix=" min">0 min</p>
+            <p class="kpi-card__foot">ventana móvil de 24 h</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATÁLOGO ===== -->
+    <section id="catalogo" class="section section--alt">
+      <div class="wrap">
+        <h2 class="section__title">Catálogo de servicios</h2>
+        <p class="section__sub">Lo que ofrece PulsoRed a operadores y equipos de planificación.</p>
+
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <span class="catalog-card__icon" aria-hidden="true">◎</span>
+            <h3>Monitoreo SLA en tiempo real</h3>
+            <p>Seguimiento continuo de cumplimiento por paradero, comuna y corredor, con umbrales configurables.</p>
+          </article>
+          <article class="catalog-card">
+            <span class="catalog-card__icon" aria-hidden="true">▲</span>
+            <h3>Detección de anomalías</h3>
+            <p>Identifica desviaciones de frecuencia y tiempos de espera antes de que se conviertan en incidentes.</p>
+          </article>
+          <article class="catalog-card">
+            <span class="catalog-card__icon" aria-hidden="true">▤</span>
+            <h3>Reportes ejecutivos</h3>
+            <p>Informes periódicos listos para stakeholders, con series históricas y comparación entre periodos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COBERTURA ===== -->
+    <section id="cobertura" class="section">
+      <div class="wrap">
+        <h2 class="section__title">Cobertura de la red</h2>
+        <p class="section__sub">Muestra de paraderos bajo monitoreo activo.</p>
+
+        <ul class="stop-list">
+          <li class="stop-row">
+            <span class="stop-row__status stop-row__status--ok"></span>
+            <span class="stop-row__name">PA433 · Plaza Ñuñoa</span>
+            <span class="stop-row__meta">98.1% SLA</span>
+          </li>
+          <li class="stop-row">
+            <span class="stop-row__status stop-row__status--ok"></span>
+            <span class="stop-row__name">PC901 · Av. Vicuña Mackenna</span>
+            <span class="stop-row__meta">96.4% SLA</span>
+          </li>
+          <li class="stop-row">
+            <span class="stop-row__status stop-row__status--warn"></span>
+            <span class="stop-row__name">PE210 · Irarrázaval / Villaseca</span>
+            <span class="stop-row__meta">91.2% SLA</span>
+          </li>
+          <li class="stop-row">
+            <span class="stop-row__status stop-row__status--ok"></span>
+            <span class="stop-row__name">PB114 · Los Leones</span>
+            <span class="stop-row__meta">97.0% SLA</span>
+          </li>
+          <li class="stop-row">
+            <span class="stop-row__status stop-row__status--bad"></span>
+            <span class="stop-row__name">PF078 · Departamental / Gran Avenida</span>
+            <span class="stop-row__meta">84.5% SLA</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto" class="section section--alt">
+      <div class="wrap contact__grid">
+        <div class="contact__copy">
+          <h2 class="section__title">Solicitar acceso</h2>
+          <p class="section__sub">
+            Este formulario valida los campos en el navegador. Por ahora no envía datos a
+            ningún servidor: esa conexión se habilita en la siguiente fase del proyecto.
+          </p>
+        </div>
+
+        <form id="contactForm" class="form" novalidate>
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" placeholder="Nombre y apellido" autocomplete="name">
+            <span class="field__error" data-error-for="name"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo</label>
+            <input type="email" id="email" name="email" placeholder="tu@correo.cl" autocomplete="email">
+            <span class="field__error" data-error-for="email"></span>
+          </div>
+
+          <div class="field">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" placeholder="Cuéntanos qué necesitas monitorear"></textarea>
+            <span class="field__error" data-error-for="message"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Enviar solicitud</button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>PulsoRed — proyecto académico de monitoreo de movilidad urbana</span>
+      <span>Front-End estático · desplegado en AWS S3</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
